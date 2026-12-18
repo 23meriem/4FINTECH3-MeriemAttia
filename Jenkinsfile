@@ -40,7 +40,7 @@ pipeline {
     stage('Docker Push') {
       steps {
         withCredentials([usernamePassword(credentialsId: 'docker-hub', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
-          sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
+          sh '''set +x; echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'''
           sh 'docker push $IMAGE:$BUILD_NUMBER'
           sh 'docker push $IMAGE:latest'
         }
