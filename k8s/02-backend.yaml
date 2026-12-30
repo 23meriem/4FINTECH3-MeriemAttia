@@ -25,6 +25,7 @@ spec:
       containers:
         - name: backend
           image: mamoucha/meriemattia-4fintech3-gestionprojets:latest
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8089
           env:

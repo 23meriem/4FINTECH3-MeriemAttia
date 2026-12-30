@@ -17,6 +17,7 @@ spec:
       containers:
         - name: frontend
           image: mamoucha/meriemattia-4fintech3-gestionprojets-frontend:latest
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
           readinessProbe:
