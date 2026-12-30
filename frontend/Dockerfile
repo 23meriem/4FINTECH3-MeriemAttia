@@ -9,4 +9,5 @@ RUN mkdir -p /out && (cp -r dist/*/browser/. /out/ 2>/dev/null || cp -r dist/*/.
 
 FROM nginx:alpine
 COPY --from=build /out /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
